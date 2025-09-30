@@ -1,26 +1,31 @@
 import React from 'react';
 
 const UserForm = ({ name, email, setName, setEmail, handleSubmit }) => {
-    return (
-        <form onSubmit={handleSubmit} style={{ marginBottom: '30px', border: '1px solid #ccc', padding: '15px' }}>
-            <h2>Új felhasználó hozzáadása</h2>
-            <input
-                type="text"
-                placeholder="Név"
-                value={name}
-                onChange={e => setName(e.target.value)}
-                style={{ marginRight: '10px', padding: '5px' }}
-            />
-            <input
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                style={{ marginRight: '10px', padding: '5px' }}
-            />
-            <button type="submit" style={{ padding: '5px 10px' }}>Hozzádás</button>
-        </form>
-    );
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label>
+          Név:
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </label>
+      </div>
+      <div>
+        <label>
+          Email:
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </label>
+      </div>
+      <button type="submit">Hozzáadás</button>
+    </form>
+  );
 };
 
 export default UserForm;
