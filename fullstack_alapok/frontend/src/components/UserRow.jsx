@@ -1,4 +1,5 @@
 import React from 'react';
+import '../css/UserRow.css'
 
 const UserRow = ({
     user,
@@ -12,25 +13,19 @@ const UserRow = ({
     handleEditCancel,
     handleDelete,
 }) => {
-    const tableCellStyle = { border: '1px solid #ccc', padding: '10px', textAlign: 'left' };
-    const saveButtonStyle = { padding: '5px', backgroundColor: '#4CAF50', color: 'white', border: 'none', cursor: 'pointer', marginRight: '5px' };
-    const cancelButtonStyle = { padding: '5px', backgroundColor: '#9E9E9E', color: 'white', border: 'none', cursor: 'pointer' };
-    const editButtonStyle = { padding: '5px', backgroundColor: '#2196F3', color: 'white', border: 'none', cursor: 'pointer', marginRight: '5px' };
-    const deleteButtonStyle = { padding: '5px', backgroundColor: '#F44336', color: 'white', border: 'none', cursor: 'pointer' };
-
     return (
         <tr>
-            <td style={tableCellStyle}>{user.id}</td>
+            <td className="table-cell">{user.id}</td>
             {editingId === user.id ? (
                 <>
-                    <td style={tableCellStyle}>
+                    <td className="table-cell">
                         <input
                             type="text"
                             value={editedName}
                             onChange={e => setEditedName(e.target.value)}
                         />
                     </td>
-                    <td style={tableCellStyle}>
+                    <td className="table-cell">
                         <input
                             type="email"
                             value={editedEmail}
@@ -40,21 +35,21 @@ const UserRow = ({
                 </>
             ) : (
                 <>
-                    <td style={tableCellStyle}>{user.name}</td>
-                    <td style={tableCellStyle}>{user.email}</td>
+                    <td className="table-cell">{user.name}</td>
+                    <td className="table-cell">{user.email}</td>
                 </>
             )}
-            <td style={tableCellStyle}>{new Date(user.created_at).toLocaleDateString()}</td>
-            <td style={tableCellStyle}>
+            <td className="table-cell">{new Date(user.created_at).toLocaleDateString()}</td>
+            <td className="table-cell">
                 {editingId === user.id ? (
                     <>
-                        <button onClick={() => handleUpdate(user.id)} style={saveButtonStyle}>Mentés</button>
-                        <button onClick={handleEditCancel} style={cancelButtonStyle}>Mégse</button>
+                        <button onClick={() => handleUpdate(user.id)} className="button-save">Mentés</button>
+                        <button onClick={handleEditCancel} className="button-cancel">Mégse</button>
                     </>
                 ) : (
                     <>
-                        <button onClick={() => handleEditStart(user)} style={editButtonStyle}>Szerkesztés</button>
-                        <button onClick={() => handleDelete(user.id)} style={deleteButtonStyle}>Törlés</button>
+                        <button onClick={() => handleEditStart(user)} className="button-edit">Szerkesztés</button>
+                        <button onClick={() => handleDelete(user.id)} className="button-delete">Törlés</button>
                     </>
                 )}
             </td>

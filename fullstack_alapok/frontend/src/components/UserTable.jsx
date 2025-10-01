@@ -1,4 +1,5 @@
 import React from 'react';
+import '../css/UserTable.css'
 import UserRow from './UserRow';
 
 const UserTable = ({
@@ -13,18 +14,15 @@ const UserTable = ({
     handleEditCancel,
     handleDelete,
 }) => {
-    const tableHeaderStyle = { border: '1px solid #ccc', padding: '10px', backgroundColor: '#f0f0f0' };
-    const noUsersCellStyle = { border: '1px solid #ccc', padding: '10px', textAlign: 'center' };
-
     return (
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="table">
             <thead>
                 <tr>
-                    <th style={tableHeaderStyle}>#ID</th>
-                    <th style={tableHeaderStyle}>Név</th>
-                    <th style={tableHeaderStyle}>Email</th>
-                    <th style={tableHeaderStyle}>Regisztráció</th>
-                    <th style={tableHeaderStyle}>Műveletek</th>
+                    <th className="table-header">#ID</th>
+                    <th className="table-header">Név</th>
+                    <th className="table-header">Email</th>
+                    <th className="table-header">Regisztráció</th>
+                    <th className="table-header">Műveletek</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,7 +44,7 @@ const UserTable = ({
                     ))
                 ) : (
                     <tr>
-                        <td colSpan="5" style={noUsersCellStyle}>Nincsenek felhasználók az adatbázisban.</td>
+                        <td colSpan="5" className="no-users-cell">Nincsenek felhasználók az adatbázisban.</td>
                     </tr>
                 )}
             </tbody>
